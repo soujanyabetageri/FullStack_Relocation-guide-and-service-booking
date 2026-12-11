@@ -481,6 +481,14 @@ function ProviderDashboard({ onLogout }) {
           </button>
         ))}
 
+        {/* RECEIVED ENQUIRIES LINK */}
+        <button
+          className="provider-menu-item"
+          onClick={() => navigate('/provider-enquiries')}
+        >
+          Received Enquiries
+        </button>
+
         <button
           className="provider-menu-item logout-menu"
           onClick={handleLogout}

@@ -19,7 +19,6 @@ function UserDashboard({ onLogout }) {
     const fetchListings = async () => {
       try {
         const response = await fetch(API_URL)
-
         const data = await response.json()
 
         if (!response.ok) {
@@ -37,11 +36,13 @@ function UserDashboard({ onLogout }) {
     fetchListings()
   }, [])
 
+  // LOGOUT
   const handleLogout = () => {
     onLogout()
     navigate('/login')
   }
 
+  // CREATE URL SLUG
   const createSlug = (value) => {
     return value.toLowerCase().replace(/\s+/g, '-')
   }
@@ -61,8 +62,6 @@ function UserDashboard({ onLogout }) {
 
           <Link to="/">Home</Link>
 
-          <Link to="/user-dashboard">Dashboard</Link>
-
           <Link to="/cities">Explore Cities</Link>
 
           <button
@@ -76,11 +75,67 @@ function UserDashboard({ onLogout }) {
 
       </header>
 
-      {/* WELCOME SECTION */}
+      {/* DASHBOARD LAYOUT */}
 
-      <section className="dashboard-layout">
+      <section className="city-dashboard">
 
-        <div className="city-content">
+        {/* LEFT SIDEBAR */}
+
+        <aside className="city-sidebar">
+
+          <p className="eyebrow">MY ACCOUNT</p>
+
+          <h3>Dashboard</h3>
+
+          <nav className="category-menu">
+
+            <Link
+              to="/user-dashboard"
+              className="category-link active"
+            >
+              Dashboard
+              <span>→</span>
+            </Link>
+
+            <Link
+              to="/my-favourites"
+              className="category-link"
+            >
+              My Favourites
+              <span>→</span>
+            </Link>
+
+            <Link
+              to="/my-enquiries"
+              className="category-link"
+            >
+              My Enquiries
+              <span>→</span>
+            </Link>
+
+            <Link
+              to="/user-profile"
+              className="category-link"
+            >
+              My Profile
+              <span>→</span>
+            </Link>
+
+          </nav>
+
+        </aside>
+
+        {/* RIGHT CONTENT */}
+
+        <div
+          className="city-content"
+          style={{
+            minWidth: 0,
+            padding: '15px 20px'
+          }}
+        >
+
+          {/* WELCOME SECTION */}
 
           <p className="eyebrow">USER DASHBOARD</p>
 
@@ -88,139 +143,130 @@ function UserDashboard({ onLogout }) {
             Welcome, <span>{user.fullName || 'User'}!</span>
           </h2>
 
-          <p>
+          <p style={{ lineHeight: '1.8', marginBottom: '10px' }}>
             Discover cities and explore the services available
             around you. Find accommodation, food and essential
             services with CityCompass.
           </p>
 
-          <Link to="/cities" className="explore-btn">
-            Explore Cities <span>→</span>
-          </Link>
+          <div style={{ marginTop: '20px', marginBottom: '35px' }}>
 
-        </div>
+            <Link
+              to="/cities"
+              className="explore-btn"
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                position: 'relative',
+                marginTop: '10px',
+                padding: '13px 24px',
+                textDecoration: 'none',
+                lineHeight: '1.5',
+                whiteSpace: 'nowrap'
+              }}
+            >
+              Explore Cities →
+            </Link>
 
-      </section>
-
-      {/* MY ACCOUNT SECTION */}
-
-      <section className="city-content" style={{ marginTop: '40px' }}>
-
-        <p className="eyebrow">MANAGE YOUR ACCOUNT</p>
-
-        <h2>
-          My <span>Account.</span>
-        </h2>
-
-        <p>
-          Access your saved services, enquiries and personal details.
-        </p>
-
-        <div className="city-grid" style={{ marginTop: '25px' }}>
-
-          <div className="city-card">
-            <div className="city-info">
-              <h3>My Favourites</h3>
-              <p>View and manage your saved services.</p>
-              <Link to="/my-favourites" className="explore-btn">
-                View Favourites →
-              </Link>
-            </div>
           </div>
 
-          <div className="city-card">
-            <div className="city-info">
-              <h3>My Enquiries</h3>
-              <p>Track the enquiries you have sent to providers.</p>
-              <Link to="/my-enquiries" className="explore-btn">
-                View Enquiries →
-              </Link>
-            </div>
-          </div>
+          {/* RECENTLY ADDED SERVICES */}
 
-          <div className="city-card">
-            <div className="city-info">
-              <h3>My Profile</h3>
-              <p>View and update your personal information.</p>
-              <Link to="/user-profile" className="explore-btn">
-                Manage Profile →
-              </Link>
-            </div>
-          </div>
+          <section style={{ marginTop: '40px' }}>
 
-        </div>
+            <p className="eyebrow">
+              DISCOVER LOCAL SERVICES
+            </p>
 
-      </section>
+            <h2>
+              Recently Added <span>Services.</span>
+            </h2>
 
-      {/* AVAILABLE SERVICES */}
+            <p style={{ lineHeight: '1.8', marginBottom: '25px' }}>
+              Explore services added by local providers on CityCompass.
+            </p>
 
-      <section className="city-content" style={{ marginTop: '50px' }}>
+            {loading ? (
 
-        <p className="eyebrow">DISCOVER LOCAL SERVICES</p>
+              <p>Loading available services...</p>
 
-        <h2>
-          Recently Added <span>Services.</span>
-        </h2>
+            ) : error ? (
 
-        <p>
-          Explore services added by local providers on CityCompass.
-        </p>
+              <p>{error}</p>
 
-        {loading ? (
-          <p>Loading available services...</p>
-        ) : error ? (
-          <p>{error}</p>
-        ) : listings.length === 0 ? (
-          <p>
-            No services are available yet. Please check again later.
-          </p>
-        ) : (
+            ) : listings.length === 0 ? (
 
-          <div className="provider-listings">
+              <p>
+                No services are available yet. Please check again later.
+              </p>
 
-            {listings.map((listing) => (
+            ) : (
 
-              <div
-                className="provider-listing-card"
-                key={listing._id}
-              >
+              <div className="provider-listings">
 
-                <h3>{listing.name}</h3>
+                {listings.map((listing) => (
 
-                <p>
-                  <strong>Category:</strong> {listing.category}
-                </p>
+                  <div
+                    className="provider-listing-card"
+                    key={listing._id}
+                    style={{ marginBottom: '25px' }}
+                  >
 
-                <p>
-                  <strong>Service:</strong> {listing.serviceType}
-                </p>
+                    <h3>{listing.name}</h3>
 
-                <p>
-                  <strong>City:</strong> {listing.city}
-                </p>
+                    <p>
+                      <strong>Category:</strong> {listing.category}
+                    </p>
 
-                <p>
-                  <strong>Price:</strong> {listing.price}
-                </p>
+                    <p>
+                      <strong>Service:</strong> {listing.serviceType}
+                    </p>
 
-                <p>
-                  <strong>Address:</strong> {listing.address}
-                </p>
+                    <p>
+                      <strong>City:</strong> {listing.city}
+                    </p>
 
-                <Link
-                  to={`/city/${createSlug(listing.city)}/${createSlug(listing.category)}/${createSlug(listing.serviceType)}`}
-                  className="explore-btn"
-                >
-                  Explore Service →
-                </Link>
+                    <p>
+                      <strong>Price:</strong> {listing.price}
+                    </p>
+
+                    <p>
+                      <strong>Address:</strong> {listing.address}
+                    </p>
+
+                    <div style={{ marginTop: '20px' }}>
+
+                      <Link
+                        to={`/city/${createSlug(listing.city)}/${createSlug(listing.category)}/${createSlug(listing.serviceType)}`}
+                        className="explore-btn"
+                        style={{
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          position: 'relative',
+                          padding: '12px 22px',
+                          textDecoration: 'none',
+                          lineHeight: '1.5',
+                          whiteSpace: 'nowrap'
+                        }}
+                      >
+                        Explore Service →
+                      </Link>
+
+                    </div>
+
+                  </div>
+
+                ))}
 
               </div>
 
-            ))}
+            )}
 
-          </div>
+          </section>
 
-        )}
+        </div>
 
       </section>
 

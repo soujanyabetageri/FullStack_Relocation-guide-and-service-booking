@@ -2,27 +2,30 @@
 import ServiceListings from './pages/ServiceListings'
 import UserDashboard from './pages/UserDashboard'
 import ProviderDashboard from './pages/ProviderDashboard'
+import ProviderEnquiries from './pages/ProviderEnquiries'
 import Login from './pages/Login'
 import Register from './pages/Register'
 import ServicesPage from './pages/ServicesPage'
 import CityPage from './pages/CityPage'
 import AllCities from './pages/AllCities'
 
-// NEW USER DASHBOARD PAGES
 import MyFavourites from './pages/MyFavourites'
 import MyEnquiries from './pages/MyEnquiries'
 import UserProfile from './pages/UserProfile'
 
 import { useState } from 'react'
+
 import {
   BrowserRouter,
   Routes,
   Route,
-  Link
+  Link,
+  Navigate
 } from 'react-router-dom'
 
 import './App.css'
 import cityBackground from './assets/city-background.jpeg'
+
 
 // HOMEPAGE
 
@@ -59,8 +62,6 @@ function HomePage({ loggedInUser, onLogout }) {
 
   return (
     <main className="homepage">
-
-      {/* NAVIGATION */}
 
       <header className="navbar">
 
@@ -118,6 +119,7 @@ function HomePage({ loggedInUser, onLogout }) {
 
       </header>
 
+
       {/* HERO SECTION */}
 
       <section className="hero" id="home">
@@ -168,6 +170,7 @@ function HomePage({ loggedInUser, onLogout }) {
 
       </section>
 
+
       {/* EXPLORE CITIES SECTION */}
 
       <section className="explore-section" id="explore">
@@ -188,6 +191,7 @@ function HomePage({ loggedInUser, onLogout }) {
 
         </div>
 
+
         {/* CITY SEARCH */}
 
         <div className="city-search">
@@ -204,6 +208,7 @@ function HomePage({ loggedInUser, onLogout }) {
           </button>
 
         </div>
+
 
         {/* CITY CARDS */}
 
@@ -251,6 +256,7 @@ function HomePage({ loggedInUser, onLogout }) {
 
         </div>
 
+
         {/* VIEW ALL CITIES */}
 
         <div style={{ textAlign: 'center', marginTop: '40px' }}>
@@ -270,6 +276,7 @@ function HomePage({ loggedInUser, onLogout }) {
 
       </section>
 
+
       {/* SERVICES SECTION */}
 
       <section className="services-section" id="services">
@@ -288,6 +295,7 @@ function HomePage({ loggedInUser, onLogout }) {
 
       </section>
 
+
       {/* ABOUT SECTION */}
 
       <section className="about-section" id="about">
@@ -303,6 +311,32 @@ function HomePage({ loggedInUser, onLogout }) {
     </main>
   )
 }
+
+
+// ROLE-BASED ROUTE PROTECTION
+
+function ProtectedRoute({ user, allowedRole, children }) {
+
+  if (!user) {
+    return <Navigate to="/login" replace />
+  }
+
+  if (user.role !== allowedRole) {
+    return (
+      <Navigate
+        to={
+          user.role === 'Provider'
+            ? '/provider-dashboard'
+            : '/user-dashboard'
+        }
+        replace
+      />
+    )
+  }
+
+  return children
+}
+
 
 // MAIN APP WITH ROUTING
 
@@ -328,6 +362,8 @@ function App() {
 
       <Routes>
 
+        {/* HOMEPAGE */}
+
         <Route
           path="/"
           element={
@@ -337,6 +373,9 @@ function App() {
             />
           }
         />
+
+
+        {/* PUBLIC ROUTES */}
 
         <Route
           path="/cities"
@@ -368,39 +407,94 @@ function App() {
           element={<Register />}
         />
 
+
         {/* USER DASHBOARD */}
 
         <Route
           path="/user-dashboard"
-          element={<UserDashboard onLogout={handleLogout} />}
+          element={
+            <ProtectedRoute
+              user={loggedInUser}
+              allowedRole="User"
+            >
+              <UserDashboard onLogout={handleLogout} />
+            </ProtectedRoute>
+          }
         />
+
 
         {/* USER FAVOURITES */}
 
         <Route
           path="/my-favourites"
-          element={<MyFavourites />}
+          element={
+            <ProtectedRoute
+              user={loggedInUser}
+              allowedRole="User"
+            >
+              <MyFavourites />
+            </ProtectedRoute>
+          }
         />
+
 
         {/* USER ENQUIRIES */}
 
         <Route
           path="/my-enquiries"
-          element={<MyEnquiries />}
+          element={
+            <ProtectedRoute
+              user={loggedInUser}
+              allowedRole="User"
+            >
+              <MyEnquiries />
+            </ProtectedRoute>
+          }
         />
+
 
         {/* USER PROFILE */}
 
         <Route
           path="/user-profile"
-          element={<UserProfile />}
+          element={
+            <ProtectedRoute
+              user={loggedInUser}
+              allowedRole="User"
+            >
+              <UserProfile />
+            </ProtectedRoute>
+          }
         />
+
 
         {/* PROVIDER DASHBOARD */}
 
         <Route
           path="/provider-dashboard"
-          element={<ProviderDashboard onLogout={handleLogout} />}
+          element={
+            <ProtectedRoute
+              user={loggedInUser}
+              allowedRole="Provider"
+            >
+              <ProviderDashboard onLogout={handleLogout} />
+            </ProtectedRoute>
+          }
+        />
+
+
+        {/* PROVIDER ENQUIRIES */}
+
+        <Route
+          path="/provider-enquiries"
+          element={
+            <ProtectedRoute
+              user={loggedInUser}
+              allowedRole="Provider"
+            >
+              <ProviderEnquiries />
+            </ProtectedRoute>
+          }
         />
 
       </Routes>

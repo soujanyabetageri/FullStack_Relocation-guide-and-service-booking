@@ -104,26 +104,36 @@
   color: #666456;
 }
 
+
 .explore-btn {
-  margin-top: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 20px;
+  padding: 14px 28px;
   background: #203d2c;
-  color: white;
-  border: none;
-  padding: 17px 30px;
+  color: #ffffff;
+  border: 1px solid #203d2c;
   border-radius: 30px;
   font-size: 15px;
+  font-family: inherit;
+  font-weight: 500;
+  line-height: 1.5;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
   cursor: pointer;
   transition: 0.3s ease;
+  box-sizing: border-box;
 }
 
 .explore-btn:hover {
   background: #355c42;
+  border-color: #355c42;
+  color: #ffffff;
 }
 
-.explore-btn span {
-  margin-left: 12px;
-  font-size: 19px;
-}
 
 /* DECORATIVE CIRCLE */
 

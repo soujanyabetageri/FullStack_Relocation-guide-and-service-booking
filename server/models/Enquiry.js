@@ -26,6 +26,11 @@ const enquirySchema = new mongoose.Schema({
     trim: true
   },
 
+  reply: {
+    type: String,
+    default: ''
+  },
+
   status: {
     type: String,
     enum: ['Pending', 'Responded', 'Closed'],

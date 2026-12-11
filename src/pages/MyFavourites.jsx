@@ -148,4 +148,3 @@ function MyFavourites() {
 }
 
 export default MyFavourites
-t

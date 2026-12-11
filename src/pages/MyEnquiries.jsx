@@ -112,6 +112,26 @@ function MyEnquiries() {
                     Status: <strong>{item.status}</strong>
                   </p>
 
+                  {item.reply && (
+                    <div
+                      style={{
+                        background: '#f4eedf',
+                        padding: '18px',
+                        borderRadius: '8px',
+                        marginTop: '18px',
+                        borderLeft: '4px solid #526b45'
+                      }}
+                    >
+                      <h4 style={{ marginTop: 0 }}>
+                        Provider's Reply
+                      </h4>
+
+                      <p style={{ marginBottom: 0 }}>
+                        {item.reply}
+                      </p>
+                    </div>
+                  )}
+
                   <p>
                     Sent on: {new Date(item.createdAt).toLocaleDateString()}
                   </p>

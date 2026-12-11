@@ -1,173 +1,151 @@
+
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import '../App.css'
 
 function Login({ onLogin }) {
-const navigate = useNavigate()
+  const navigate = useNavigate()
 
-const [role, setRole] = useState('User')
-const [email, setEmail] = useState('')
-const [password, setPassword] = useState('')
-const [showPassword, setShowPassword] = useState(false)
+  const [role, setRole] = useState('User')
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
+  const [showPassword, setShowPassword] = useState(false)
 
-const handleSubmit = async (e) => {
-e.preventDefault()
+  const handleSubmit = async (e) => {
+    e.preventDefault()
 
-try {
-  const response = await fetch('http://localhost:5000/api/auth/login', {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json'
-    },
-    body: JSON.stringify({
-      email,
-      password,
-      role
-    })
-  })
+    try {
+      const response = await fetch('http://localhost:5000/api/auth/login', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          email,
+          password,
+          role
+        })
+      })
 
-  const data = await response.json()
+      const data = await response.json()
 
-  if (!response.ok) {
-    alert(data.message)
-    return
+      if (!response.ok) {
+        alert(data.message)
+        return
+      }
+
+      localStorage.setItem('token', data.token)
+      localStorage.setItem('user', JSON.stringify(data.user))
+
+      onLogin(data.user)
+
+      alert('Login successful!')
+
+      if (data.user.role === 'User') {
+        navigate('/user-dashboard')
+      } else if (data.user.role === 'Provider') {
+        navigate('/provider-dashboard')
+      }
+
+    } catch (error) {
+      console.error('Login error:', error)
+      alert('Unable to connect to the server.')
+    }
   }
 
-  // STORE LOGIN DETAILS
-  localStorage.setItem('token', data.token)
-  localStorage.setItem('user', JSON.stringify(data.user))
+  return (
+    <main className="homepage">
 
-  // UPDATE APP LOGIN STATE
-  onLogin(data.user)
+      <header className="navbar">
+        <Link to="/" className="logo">
+          CityCompass<span>.</span>
+        </Link>
 
-  alert('Login successful!')
+        <nav className="nav-links">
+          <Link to="/">Home</Link>
+          <Link to="/cities">Explore Cities</Link>
+        </nav>
+      </header>
 
-  // REDIRECT BASED ON ROLE
-  if (data.user.role === 'User') {
-    navigate('/user-dashboard')
-  } else if (data.user.role === 'Provider') {
-    navigate('/provider-dashboard')
-  }
+      <section className="city-dashboard auth-layout">
 
-} catch (error) {
-  console.error('Login error:', error)
-  alert('Unable to connect to the server.')
-}
+        <div className="city-content">
 
-}
+          <p className="eyebrow">WELCOME BACK</p>
 
-return (
-<main className="homepage">
+          <h2>
+            Login to <span>CityCompass.</span>
+          </h2>
 
-  {/* NAVIGATION */}
+          <p>Select your account type to continue.</p>
 
-  <header className="navbar">
-    <Link to="/" className="logo">
-      CityCompass<span>.</span>
-    </Link>
+          <div className="role-options">
+            {['User', 'Provider'].map((item) => (
+              <button
+                key={item}
+                type="button"
+                className={role === item ? 'role-btn active' : 'role-btn'}
+                onClick={() => setRole(item)}
+              >
+                {item}
+              </button>
+            ))}
+          </div>
 
-    <nav className="nav-links">
-      <Link to="/">Home</Link>
-      <Link to="/cities">Explore Cities</Link>
-    </nav>
-  </header>
+          <form className="auth-form" onSubmit={handleSubmit}>
 
-  {/* LOGIN SECTION */}
+            <label>Email Address</label>
 
-  <section className="city-dashboard auth-layout">
+            <input
+              type="email"
+              placeholder="Enter your email"
+              maxLength={100}
+              autoComplete="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
+            />
 
-    <div className="city-content">
+            <label>Password</label>
 
-      <p className="eyebrow">WELCOME BACK</p>
+            <div className="password-field">
 
-      <h2>
-        Login to <span>CityCompass.</span>
-      </h2>
+              <input
+                type={showPassword ? 'text' : 'password'}
+                placeholder="Enter your password"
+                maxLength={64}
+                autoComplete="current-password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                required
+              />
 
-      <p>Select your account type to continue.</p>
+              <button
+                type="button"
+                className="password-toggle"
+                onClick={() => setShowPassword(!showPassword)}
+              >
+                {showPassword ? 'Hide' : 'Show'}
+              </button>
 
-      {/* ROLE SELECTION */}
+            </div>
 
-      <div className="role-options">
+            <button type="submit" className="explore-btn">
+              Login as {role}
+            </button>
 
-        {['User', 'Provider'].map((item) => (
+          </form>
 
-          <button
-            key={item}
-            type="button"
-            className={role === item ? 'role-btn active' : 'role-btn'}
-            onClick={() => setRole(item)}
-          >
-            {item}
-          </button>
-
-        ))}
-
-      </div>
-
-      {/* LOGIN FORM */}
-
-      <form className="auth-form" onSubmit={handleSubmit}>
-
-        <label>Email Address</label>
-
-        <input
-          type="email"
-          placeholder="Enter your email"
-          maxLength={100}
-          autoComplete="email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          required
-        />
-
-        <label>Password</label>
-
-        <div className="password-field">
-
-          <input
-            type={showPassword ? 'text' : 'password'}
-            placeholder="Enter your password"
-            maxLength={64}
-            autoComplete="current-password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            required
-          />
-
-          <button
-            type="button"
-            className="password-toggle"
-            onClick={() => setShowPassword(!showPassword)}
-          >
-            {showPassword ? 'Hide' : 'Show'}
-          </button>
+          <p className="auth-footer">
+            Don't have an account? <Link to="/register">Register</Link>
+          </p>
 
         </div>
 
-        <button type="submit" className="explore-btn">
-          Login as {role}
-        </button>
+      </section>
 
-      </form>
-
-      <div className="auth-divider">OR</div>
-
-      <button type="button" className="google-btn">
-        Continue with Google
-      </button>
-
-      <p className="auth-footer">
-        Don't have an account? <Link to="/register">Register</Link>
-      </p>
-
-    </div>
-
-  </section>
-
-</main>
-
-)
+    </main>
+  )
 }
 
 export default Login
