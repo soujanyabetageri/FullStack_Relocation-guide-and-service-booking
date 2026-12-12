@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { useState, useEffect } from 'react'
 import '../App.css'
 
-const API_URL = 'http://https://fullstack-relocation-guide-and-service.onrender.com/api/listings'
+const API_URL = 'https://fullstack-relocation-guide-and-service-booking.onrender.com/api/listings'
 
 const serviceOptions = {
   Food: [

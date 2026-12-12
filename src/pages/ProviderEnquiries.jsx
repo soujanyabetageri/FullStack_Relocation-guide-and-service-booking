@@ -14,7 +14,7 @@ function ProviderEnquiries() {
   const fetchEnquiries = async () => {
     try {
       const response = await fetch(
-        'http://https://fullstack-relocation-guide-and-service.onrender.com/api/enquiries/provider',
+        'https://fullstack-relocation-guide-and-service-booking.onrender.com/api/enquiries/provider',
         {
           headers: {
             Authorization: `Bearer ${token}`
@@ -52,7 +52,7 @@ function ProviderEnquiries() {
 
     try {
       const response = await fetch(
-        `http://https://fullstack-relocation-guide-and-service.onrender.com/api/enquiries/${enquiryId}/reply`,
+        `http://https://fullstack-relocation-guide-and-service-booking.onrender.com/api/enquiries/${enquiryId}/reply`,
         {
           method: 'PUT',
           headers: {

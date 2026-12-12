@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { useEffect, useState } from 'react'
 import '../App.css'
 
-const API_URL = 'http://localhost:5000/api/listings'
+const API_URL = 'https://fullstack-relocation-guide-and-service-booking.onrender.com/api/listings'
 
 function UserDashboard({ onLogout }) {
   const navigate = useNavigate()

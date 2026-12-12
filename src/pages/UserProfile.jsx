@@ -21,7 +21,7 @@ function UserProfile() {
 
     try {
       const response = await fetch(
-        'http://https://fullstack-relocation-guide-and-service.onrender.com/api/auth/profile',
+        'https://fullstack-relocation-guide-and-service-booking.onrender.com/api/auth/profile',
         {
           method: 'PUT',
           headers: {
