@@ -7,7 +7,13 @@ require('dotenv').config()
 const app = express()
 
 // MIDDLEWARE
-app.use(cors())
+app.use(cors({
+  origin: [
+    'https://fullstackrelocation-guide-and-service-booking-publi-jzmucbwgn.vercel.app'
+  ],
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization']
+}))
 app.use(express.json())
 
 // AUTHENTICATION ROUTES
