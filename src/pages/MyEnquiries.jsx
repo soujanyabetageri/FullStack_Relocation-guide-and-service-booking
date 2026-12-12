@@ -11,7 +11,7 @@ function MyEnquiries() {
     const fetchEnquiries = async () => {
       try {
         const response = await fetch(
-          'http://localhost:5000/api/enquiries',
+          'http://https://fullstack-relocation-guide-and-service.onrender.com/api/enquiries',
           {
             headers: {
               Authorization: `Bearer ${localStorage.getItem('token')}`

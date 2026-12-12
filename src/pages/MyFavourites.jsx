@@ -9,7 +9,7 @@ function MyFavourites() {
 
   const fetchFavourites = async () => {
     try {
-      const response = await fetch('http://localhost:5000/api/favourites', {
+      const response = await fetch('http://https://fullstack-relocation-guide-and-service.onrender.com/api/favourites', {
         headers: {
           Authorization: `Bearer ${localStorage.getItem('token')}`
         }
@@ -36,7 +36,7 @@ function MyFavourites() {
   const removeFavourite = async (listingId) => {
     try {
       const response = await fetch(
-        `http://localhost:5000/api/favourites/${listingId}`,
+        `http://https://fullstack-relocation-guide-and-service.onrender.com/api/favourites/${listingId}`,
         {
           method: 'DELETE',
           headers: {

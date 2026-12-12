@@ -32,7 +32,7 @@ function ServiceListings() {
         setError('')
 
         const response = await fetch(
-          `http://localhost:5000/api/listings?category=${encodeURIComponent(category)}&city=${encodeURIComponent(city)}&serviceType=${encodeURIComponent(service)}`
+          `http://https://fullstack-relocation-guide-and-service.onrender.com/api/listings?category=${encodeURIComponent(category)}&city=${encodeURIComponent(city)}&serviceType=${encodeURIComponent(service)}`
         )
 
         const data = await response.json()
@@ -63,7 +63,7 @@ function ServiceListings() {
 
     try {
       const response = await fetch(
-        `http://localhost:5000/api/favourites/${listingId}`,
+        `http://https://fullstack-relocation-guide-and-service.onrender.com/api/favourites/${listingId}`,
         {
           method: 'POST',
           headers: {
@@ -104,7 +104,7 @@ function ServiceListings() {
       setSendingEnquiry(true)
 
       const response = await fetch(
-        'http://localhost:5000/api/enquiries',
+        'http://https://fullstack-relocation-guide-and-service.onrender.com/api/enquiries',
         {
           method: 'POST',
           headers: {
